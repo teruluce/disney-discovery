@@ -1,3 +1,7 @@
+### 2026-12-23 — Codex：旧入園時間指定券の手続き期間終了に伴う更新
+- main `1e9c37b` から `update-guide` を作成。[公式案内](https://www.tokyodisneyresort.jp/ticket_info/refund-fixed-date-and-time-passports.html)で対象4券種、購入日、受付期限、順次払い戻しとメールの有無を確認。記事と一覧、検索・SNS用説明を更新。画像追加・転載なし。
+- メタデータ同期、静的検査、Journal保全、再編検査、Chromium、差分検査に合格。実券の履歴は未確認。公開工程は同ブランチのPRとPagesの実行履歴を参照。
+
 ### 2026-10-28 — ChatGPT：分析に基づくUI・検索・SEO・公開前検証の改善
 
 ### 2026-10-28 — Codex：購入後に行けなくなった場合のチケット対処ガイド
