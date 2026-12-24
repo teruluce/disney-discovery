@@ -35,3 +35,4 @@
   .entrances { grid-template-columns: .9fr 1.1fr 1fr; }
   .entrances a:nth-child(2) strong { font-size: 12px; }
 }
+.about-links{display:flex;flex-wrap:wrap;gap:0 28px}
