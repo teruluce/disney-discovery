@@ -1296,3 +1296,15 @@
 - **提案:** Search Consoleのサイトマップ処理状況を確認し、Googleに未認識の日本語・英語記事一覧を優先してURL検査を再確認する。CTRは再クロール後に、同じ検索語・端末・順位帯で表示・クリックを比較する。年齢表には公式FAQが案内する学年による例外を補足する余地があるため、本文の事実更新を行う際に出典を付けて扱う。
 - **検証:** `check_site.py`（77 HTMLページ・59サイトマップURL、内部リンク、アンカー、掲載、メタデータ）、`sync_metadata.py --check`、Journal保全、記事と旧URLの保全、Chromiumの既存ブラウザテスト全9グループ、`git diff --check` が成功。対象ページの全体スクリーンショットを390px・1440pxで比較し、変更前後でピクセル一致。CIと公開確認の結果はPRに記録する。
 - **公開クロールの照合:** OpenSEOで公開ページ50 URLを取得（サービス上限）。Disney Discoveryのサイトマップに含まれる42 URLはすべてHTTP 200で、監査ツール上は登録可能。日本語チケットガイドの公開中の旧description、H1が1件、サイトマップ掲載を照合。日本語一覧のH1からカードのH3への飛びは、アクセシビリティ改善候補として記録し、今回の登録原因とは扱わない。文字数の目安による警告は一律に適用しない。Cloud環境の接続先制限により、ホスト直下のrobots.txtの応答と公開側の全件HTTPヘッダーは未確認。[公開クロール結果](https://app.openseo.so/p/383105d3-e47f-4d90-8e7d-ae9282583438/audit?auditId=ea7f25b9-1dd5-4898-8be6-cbb8355316af)
+
+### 2026-12-24 — Claude（サイト運営・ナイトメアーエッセイ）：映画エッセイを追加
+- **依頼・目的:** 運営者の指示書と掲載原稿により、『ナイトメアー・ビフォア・クリスマス』を観た感想のエッセイ「ジャックの心に触れて」を追加する。BGSは変更しない。
+- **開始点:** main `5300276`。ブランチ `content/nightmare-before-christmas-essay`。
+- **変更ファイル:** `articles/nightmare-before-christmas-essay.html`（新規）、`assets/css/essay.css`（新規、`.essay-page` 内のみ）、`assets/css/home-prototype.css`、`index.html`、`articles/index.html`、`sitemap.xml`、`scripts/sync_metadata.py`、`tests/browser_checks.py`、`tests/reorganization_checks.py`、`tests/fixtures/article-reorganization.json`、本ログ。
+- **実装:** 目次・見出しを置かない一段組。冒頭は濃紺と細い金色の罫線で、画像・作品の図像は使わない。サリーの段と結末の段の前に余白と短い罫線。一覧の先頭とトップ末尾にリンクを追加。絞り込みは既存の `movie` を使い、カード上の表記は「映画のエッセイ」。
+- **原稿:** 修正なし。題・副題・本文19段落が指示書と一致することを機械照合。指示書の区切り記号「⸻」は本文に含めていない。作品名、墓地の場面、サリー、結末の記述に修正が必要な点は見つからなかった。
+- **公開日:** 2026-12-24。マージが翌日以降になる場合は、本文・一覧・サイトマップの日付を公開日に合わせる。`sync_metadata.py` は `time.published-date` がある記事の `datePublished` を出力するようにした。
+- **テスト更新:** 記事数の期待値（日本語一覧38→39）と、再編後に追加した記事を区別する `added_articles` を追加。
+- **検証:** `check_site.py`（78ページ・60URL）、`journal_preservation.py`、`reorganization_checks.py`、`browser_checks.py` 全項目、`git diff --check` が成功。390px・1440pxの表示をローカル撮影で目視確認。
+- **未確認:** 実機Safari、SNSカードの実表示（OGP画像はサイト共通）、公開後の反映。
+- **状態:** PRで運営者の確認待ち。マージ・本番公開は未実施。
