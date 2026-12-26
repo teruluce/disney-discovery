@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://teruluce.github.io/disney-discovery/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://teruluce.github.io/disney-discovery/articles/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -149,6 +149,51 @@
   <url>
     <loc>https://teruluce.github.io/disney-discovery/articles/nightmare-before-christmas-essay.html</loc>
     <lastmod>2026-12-24</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teruluce.github.io/disney-discovery/articles/zootopia-essay.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teruluce.github.io/disney-discovery/articles/inside-out-essay.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teruluce.github.io/disney-discovery/articles/coco-essay.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teruluce.github.io/disney-discovery/articles/park-music-and-atmosphere.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teruluce.github.io/disney-discovery/articles/park-photo-framing-guide.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teruluce.github.io/disney-discovery/articles/park-slow-walking-guide.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teruluce.github.io/disney-discovery/articles/beauty-and-the-beast-essay.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teruluce.github.io/disney-discovery/articles/encanto-essay.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teruluce.github.io/disney-discovery/articles/fantasia-1940-essay.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>
