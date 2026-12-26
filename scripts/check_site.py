@@ -98,15 +98,22 @@ def check():
                     require(any(n.attrs.get('rel') == 'alternate' and n.attrs.get('href') == doc.link('canonical')
                                 and n.attrs.get('hreflang') == doc.all('html')[0].attrs['lang'] for n in normal[target].all('link')),
                             path + ': non-reciprocal translation link')
+    for path, doc in normal.items():
+        if path == '404.html' or is_retired(doc):
+            continue
+        title = doc.all('title')[0].text
+        desc = doc.meta('description')
+        require(doc.meta('og:title') == title, path + ': og:title mismatch')
+        require(doc.meta('og:description') == desc, path + ': og:description mismatch')
+        require(doc.meta('og:url') == doc.link('canonical'), path + ': og:url mismatch')
+        require(doc.meta('twitter:title') == title, path + ': twitter:title mismatch')
+        require(doc.meta('twitter:description') == desc, path + ': twitter:description mismatch')
     english = {p: d for p, d in normal.items() if p.startswith('en/')}
     for key, values in [('titles', [d.all('title')[0].text for d in english.values()]),
                         ('descriptions', [d.meta('description') for d in english.values()])]:
         require(len(values) == len(set(values)), 'English pages need unique ' + key)
     for path, doc in english.items():
         require(doc.all('html')[0].attrs.get('lang') == 'en', path + ': English lang required')
-        require(doc.meta('og:title') == doc.all('title')[0].text, path + ': social title mismatch')
-        require(doc.meta('og:description') == doc.meta('description'), path + ': social description mismatch')
-        require(doc.meta('og:url') == doc.link('canonical'), path + ': social URL mismatch')
     for listing in ('articles/index.html', 'en/articles/index.html'):
         directory = listing.rsplit('/', 1)[0] + '/'
         list_node = next(n for n in docs[listing].all() if n.attrs.get('id') == 'article-list')
