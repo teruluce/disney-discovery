@@ -1,6 +1,6 @@
 # AI作業指示 / AGENTS.md
 
-このリポジトリの作業では、まず [AI_GOVERNANCE.md](AI_GOVERNANCE.md) を読み、てる AI運営憲章 Ver.1.0に従うこと。
+このリポジトリの作業では、まず [AI_GOVERNANCE.md](AI_GOVERNANCE.md) を読み、てる AI運営憲章に従うこと。あわせて [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md)、[docs/CONTENT_GUIDELINES.md](docs/CONTENT_GUIDELINES.md)、[docs/AI_WORK_LOG.md](docs/AI_WORK_LOG.md) の対象案件・直近の記録を確認する。必要な文書を取得できない場合は該当する編集を保留する。
 
 ## 開発者（Codex等）への実務指示
 - 変更前にリポジトリ構成、既存規約、実行可能なテストを確認する。
@@ -13,8 +13,9 @@
 - AIの回答を検証済み事実として扱わず、できなかった作業は正直に報告する。
 - サイト固有の編集方針があれば、憲章と矛盾しない範囲で従う。
 
-## AI間の連携
-ChatGPT: 企画・編集・仕様策定。
-Claude: 重要な変更の独立レビュー。
-Codex: 実装・テスト・PR作成。
-AI同士の自動同期は前提としない。仕様はIssue/PR等で共有する。
+## AI間の連携とDisney Discovery固有のルート
+- 通常はGoogle AI Studioでミラー `teruluce/disney-discovery-lab` に試作・一括制作し、Claude Freeが差分を簡易検査して本番用ブランチ・PRへの移植を行う。既存の静的検査と関連リンク、スマホ表示を変更範囲に応じて確認する。
+- Claudeが移植・修正を担当した箇所は自己検査として記録し、重要変更のみ別担当の独立検査を行う。料金や制度など変動情報は公式資料で公開前に確認する。無料AIで解決できない重大障害・複雑な変更はCodexへ引き継ぐ。
+- 企画や判断が必要な場合のみChatGPT、外部調査はSakana AI等を利用する。軽微な作業に多重レビューを課さない。
+- [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md) の共通テンプレートを利用し、試作の基準SHAと成果物から必要部分だけ本番へ取り込む。過去のログにある旧役割は歴史的記録として扱う。
+- 本番マージ・公開は明示承認後。AI同士の自動同期や無断外部送信は前提としない。
