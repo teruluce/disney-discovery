@@ -19,7 +19,7 @@ merged = {p for p, r in transitions.items() if r['action'] == 'merge'}
 assert len(retired) == 11 and len(merged) == 3
 added = set(fixture['added_articles'])  # published after the reorganization
 assert set(articles) == (set(fixture['original_articles']) - retired - merged) | added
-assert len(articles) == 50 + len(added) and sum(p.startswith('en/') for p in articles) == 12
+assert len(articles) == 50 + len(added) and sum(p.startswith('en/') for p in articles) == 14
 assert {p for p, d in docs.items() if is_retired(d)} == retired
 for path, digest in fixture['protected_hashes'].items():
     assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
