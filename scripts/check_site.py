@@ -3,6 +3,7 @@ import base64
 import hashlib
 import json
 import xml.etree.ElementTree as ET
+from urllib.parse import parse_qs, urlsplit
 from site_support import BASE, ROOT, documents, is_redirect, local_target, canonical_path, is_retired
 from sync_metadata import sync
 
@@ -63,6 +64,14 @@ def check():
             require(doc.meta('robots') == 'noindex,follow', path + ': retired page must be noindex')
             require(not is_redirect(doc), path + ': retired page must not redirect')
             require(not any('Article' in n.text for n in doc.all('script')), path + ': retired page must not carry Article metadata')
+        is_article = (path.startswith(('articles/', 'en/articles/', 'journal/')) and not path.endswith('index.html')
+                      and not is_redirect(doc) and not is_retired(doc))
+        links = doc.all('a', 'share-link')
+        require(len(links) == int(is_article), path + ': share link belongs on each published article only')
+        if is_article and len(links) == 1:
+            query = parse_qs(urlsplit(links[0].attrs['href']).query)
+            require(query.get('url') == [doc.link('canonical')], path + ': share URL mismatch')
+            require(query.get('text', [''])[0].startswith(doc.all('h1')[0].text.strip() + '\n'), path + ': share title mismatch')
         if is_redirect(doc):
             target = canonical_path(doc.link('canonical'))
             require(target in normal and not is_retired(normal[target]), path + ': invalid redirect destination')

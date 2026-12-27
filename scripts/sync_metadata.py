@@ -5,11 +5,28 @@ import hashlib
 import html
 import json
 import re
+from urllib.parse import urlencode
 from site_support import BASE, ROOT, documents, canonical_path, is_redirect, is_retired
 
 START = '<!-- BEGIN GENERATED METADATA -->'
 END = '<!-- END GENERATED METADATA -->'
 BLOCK = re.compile(r'\n?' + re.escape(START) + r'[\s\S]*?' + re.escape(END) + r'\n?')
+
+SHARE_START = '<!-- BEGIN GENERATED SHARE -->'
+SHARE_END = '<!-- END GENERATED SHARE -->'
+SHARE_BLOCK = re.compile(re.escape(SHARE_START) + r'[\s\S]*?' + re.escape(SHARE_END) + r'\n')
+
+
+def share_block(title, url, lang):
+    # A plain link, as on BGS Chronicles: no script or external library.
+    if lang == 'en':
+        tags, group, aria, label = '#Disney #DisneyDiscovery', 'Share this article', 'Share this article on X (opens in a new tab)', 'Share on X'
+    else:
+        tags, group, aria, label = '#ディズニー #DisneyDiscovery', 'この記事を共有', 'この記事をXで共有する（新しいタブで開きます）', 'この記事をXで共有'
+    href = 'https://x.com/intent/tweet?' + urlencode({'text': title + '\n\n' + tags, 'url': url})
+    return (SHARE_START + '\n<div class="share" role="group" aria-label="' + group + '">'
+            '<a class="share-link" href="' + html.escape(href, quote=True) + '" target="_blank" rel="noopener noreferrer" aria-label="' + aria + '">'
+            '<span class="share-mark" aria-hidden="true">𝕏</span><span>' + label + '</span></a></div>\n' + SHARE_END + '\n')
 
 
 def sync(check=False):
@@ -30,7 +47,7 @@ def sync(check=False):
         if is_redirect(doc):
             continue
         source = (ROOT / path).read_text()
-        clean = BLOCK.sub('', source)
+        clean = SHARE_BLOCK.sub('', BLOCK.sub('', source))
         doc_without_generated = type(doc)(clean)
         lang = doc.all('html')[0].attrs['lang']
         title = doc.all('title')[0].text
@@ -108,6 +125,10 @@ def sync(check=False):
         clean = re.sub(csp_re, '', clean)
         csp = '<meta http-equiv="Content-Security-Policy" content="' + html.escape(policy, quote=True) + '">'
         clean = re.sub(r'(<meta charset="utf-8">)', r'\1\n' + csp + '\n', clean, count=1)
+        if article:
+            if clean.count('</article>') != 1:
+                raise ValueError(path + ': an article page needs exactly one <article> for the share link')
+            clean = clean.replace('</article>', share_block(doc.all('h1')[0].text.strip(), url, lang) + '</article>')
         result = clean.replace('</head>', '\n' + START + '\n' + '\n'.join(lines) + '\n' + END + '\n</head>', 1)
         if result != source:
             changed.append(path)
