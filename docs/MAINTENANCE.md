@@ -8,6 +8,7 @@
 2. 新規公開ページを `sitemap.xml` に登録します。旧URLの転送ページ・404は登録しません。
 3. 日英の対応ページがある場合は、片方のheadに正しい `rel="alternate" hreflang` を記載します。単に話題が近い別記事を翻訳ページとして指定しません。
 4. `python scripts/sync_metadata.py` を実行します。実在するタイトル・description・H1・canonical・パンくずから、構造化データ、欠けているOGP、相互のhreflangを補います。公開日や更新日は推定しません。生成ブロックを直接編集しないでください。
+   公開記事（日本語・英語・Journal）の末尾のX共有ボタンも、同じコマンドがH1とcanonicalから生成します。記事の`<article>`は1つにしてください。
 5. `python scripts/check_site.py` を実行します。リンク・アンカー、ID重複、記事一覧の掲載漏れ、サイトマップ、hreflang、JSON-LD、CSPの整合を検査します。
 6. ブラウザで表示と操作を確認します。自動検証には次を使用します。
 
