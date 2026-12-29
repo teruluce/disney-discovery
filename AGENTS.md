@@ -2,6 +2,8 @@
 
 このリポジトリの作業では、まず [AI_GOVERNANCE.md](AI_GOVERNANCE.md) を読み、てる AI運営憲章に従うこと。あわせて [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md)、[docs/CONTENT_GUIDELINES.md](docs/CONTENT_GUIDELINES.md)、[docs/AI_WORK_LOG.md](docs/AI_WORK_LOG.md) の対象案件・直近の記録を確認する。必要な文書を取得できない場合は該当する編集を保留する。
 
+文体校正・制作では [docs/WRITING_STYLE.md](docs/WRITING_STYLE.md) の体験重視の方針と校正見本も確認する。
+
 ## 開発者（Codex等）への実務指示
 - 変更前にリポジトリ構成、既存規約、実行可能なテストを確認する。
 - 依頼範囲外のリファクタリングやデザイン変更を勝手に加えない。
