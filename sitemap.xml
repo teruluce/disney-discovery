@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://teruluce.github.io/disney-discovery/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://teruluce.github.io/disney-discovery/articles/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -223,7 +223,7 @@
   </url>
   <url>
     <loc>https://teruluce.github.io/disney-discovery/articles/solo-disney-guide.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -239,6 +239,36 @@
   <url>
     <loc>https://teruluce.github.io/disney-discovery/en/articles/ticket-sharing-groups.html</loc>
     <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teruluce.github.io/disney-discovery/articles/disneysea-night-views-guide.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teruluce.github.io/disney-discovery/articles/disney-resort-line-guide.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teruluce.github.io/disney-discovery/articles/disneysea-transport-guide.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teruluce.github.io/disney-discovery/articles/attraction-wait-time-guide.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teruluce.github.io/disney-discovery/articles/attractions-five-senses-guide.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://teruluce.github.io/disney-discovery/articles/movies-and-parks-connection.html</loc>
+    <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>

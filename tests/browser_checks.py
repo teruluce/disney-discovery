@@ -86,9 +86,9 @@ with sync_playwright() as p:
     print('PASS: thirteen page layouts at five widths; keyboard menu activation')
 
     page.goto(BASE + 'articles/')
-    assert visible(page) == 55
+    assert visible(page) == 61
     chips = page.locator('.filter-chip')
-    assert sum(int(re.search(r'（(\d+)）', x).group(1)) for x in chips.all_text_contents()[1:]) == 55
+    assert sum(int(re.search(r'（(\d+)）', x).group(1)) for x in chips.all_text_contents()[1:]) == 61
     tips = page.locator('.filter-chip').filter(has_text='パークを楽しむヒント')
     tips.focus()
     page.keyboard.press('Enter')
@@ -99,7 +99,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(250)
     assert visible(page) == 0 and page.locator('#article-empty').is_visible()
     page.locator('#article-reset').click()
-    assert visible(page) == 55 and query.evaluate('(e) => document.activeElement === e')
+    assert visible(page) == 61 and query.evaluate('(e) => document.activeElement === e')
     query.fill('ﾓﾊﾞｲﾙｵｰﾀﾞｰ')
     page.wait_for_timeout(250)
     assert visible(page) >= 1
@@ -177,7 +177,7 @@ with sync_playwright() as p:
     plain = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
     plain.route('**/*', serve)
     nojs = plain.new_page()
-    for path, count in [('articles/', 55), ('en/articles/', 14)]:
+    for path, count in [('articles/', 61), ('en/articles/', 14)]:
         nojs.goto(BASE + path)
         assert visible(nojs) == count
         assert not nojs.locator('#article-controls').is_visible()
